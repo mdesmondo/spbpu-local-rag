@@ -13,12 +13,14 @@
 
 **1. Поднимите базу данных PostgreSQL:**
 
-```docker-compose up -d db```
+```docker-compose up -d --build```
 
 **2. Создайте виртуальное окружение и установите зависимости:**
 
 ```python -m venv .venv```
+
 ```source .venv/bin/activate```
+
 ```pip install -r requirements.txt```
 
 **3. Запустите RAG-пайплайн и интерфейс:**
