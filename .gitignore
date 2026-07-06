@@ -1,0 +1,36 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Кэш питона и артефакты
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Исходные документы (PDF)
+source_docs/*
+!source_docs/.gitkeep
+*.pdf
+
+# Логи
+ollama.log
+*.log
+
+# Переменные окружения и секреты
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Кэш Streamlit и локальных библиотек
+.streamlit/
+.cache/
+.chroma/
+
+# Системные файлы и кэш IDE (PyCharm, VSCode)
+.DS_Store
+.idea/
+.vscode/
+
+./source_docs/*

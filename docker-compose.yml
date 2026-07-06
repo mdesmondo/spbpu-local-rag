@@ -1,0 +1,44 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: rag_postgres_vector
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: # вставьте ваш пароль
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Прокидываем init.sql для автоматического создания расширения vector
+      - ./db_scripts/01_init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      # Проверка, что база готова принимать подключения
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  loader:
+    build: .
+    container_name: rag_data_loader
+    depends_on:
+      db:
+        # Лоадер запустится ТОЛЬКО после того, как база данных пройдет healthcheck
+        condition: service_healthy
+    volumes:
+      # Прокидываем папку с документами, чтобы не пересобирать контейнер при добавлении новых PDF
+      - ./source_docs:/app/source_docs
+    environment:
+      # Указываем имя сервиса 'db' в качестве хоста
+      - DB_HOST=db
+      - DB_PORT=5432
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD= #вставьте ваш пароль
+      - PYTHONPATH=/app
+
+volumes:
+  pgdata:
+    name: rag_pgdata
